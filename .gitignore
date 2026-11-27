@@ -1,0 +1,43 @@
+# CMake & Build directories
+build/
+cmake-build-*/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Compiled object & library files (DO NOT ignore *.obj, used by 3D mesh assets)
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+
+# GAMES101 default build executables (if accidentally built in-source)
+Transformation
+Rasterizer
+BezierCurve
+RayTracing
+ropesim
+
+# Rendered output images at assignment root (keep textures inside models/)
+Assignment*/output*.png
+Assignment*/my_bezier_curve.png
+Assignment*/*.ppm
+Assignment*/binary.ppm
+
+# IDE & Editor files
+.vscode/
+.idea/
+.cache/
+*.swp
+*.swo
+*~
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+__MACOSX/
