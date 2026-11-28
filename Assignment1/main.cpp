@@ -26,6 +26,10 @@ Eigen::Matrix4f get_model_matrix(float rotation_angle)
     // TODO: Implement this function
     // Create the model matrix for rotating the triangle around the Z axis.
     // Then return it.
+    model << std::cos(rotation_angle), -std::sin(rotation_angle), 0, 0,
+            std::sin(rotation_angle), std::cos(rotation_angle), 0, 0,
+            0, 0, 1, 0,
+            0, 0, 0, 1;
 
     return model;
 }
@@ -40,6 +44,10 @@ Eigen::Matrix4f get_projection_matrix(float eye_fov, float aspect_ratio,
     // TODO: Implement this function
     // Create the projection matrix for the given parameters.
     // Then return it.
+    projection << 1.0f / (aspect_ratio * std::tan(eye_fov / 2.0f)), 0, 0, 0,
+                0, 1.0f / std::tan(eye_fov / 2.0f), 0, 0,
+                0, 0, (zNear + zFar) / (zFar - zNear), -2 * zNear * zFar / (zFar - zNear),
+                0, 0, -1, 0;
 
     return projection;
 }
