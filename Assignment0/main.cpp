@@ -44,5 +44,17 @@ int main(){
     // matrix multiply i * j
     // matrix multiply vector i * v
 
+    // HW0
+    Eigen::Vector3f P1(2.0f, 1.0f, 1.0f);
+    Eigen::Matrix3f T;
+
+    T << std::sqrt(2) / 2, -sqrt(2) / 2, 1, std::sqrt(2) / 2, std::sqrt(2) / 2, 2,
+        0, 0, 1;
+    
+    Eigen::Vector3f P2 = T * P1;
+
+    std::cout << "Answer: " << endl << P2 << std::endl;
+
+
     return 0;
 }
