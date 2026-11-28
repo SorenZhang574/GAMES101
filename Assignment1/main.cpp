@@ -26,8 +26,9 @@ Eigen::Matrix4f get_model_matrix(float rotation_angle)
     // TODO: Implement this function
     // Create the model matrix for rotating the triangle around the Z axis.
     // Then return it.
-    model << std::cos(rotation_angle), -std::sin(rotation_angle), 0, 0,
-            std::sin(rotation_angle), std::cos(rotation_angle), 0, 0,
+    float rad = rotation_angle * MY_PI / 180.0f;
+    model << std::cos(rad), -std::sin(rad), 0, 0,
+            std::sin(rad), std::cos(rad), 0, 0,
             0, 0, 1, 0,
             0, 0, 0, 1;
 
@@ -44,12 +45,39 @@ Eigen::Matrix4f get_projection_matrix(float eye_fov, float aspect_ratio,
     // TODO: Implement this function
     // Create the projection matrix for the given parameters.
     // Then return it.
-    projection << 1.0f / (aspect_ratio * std::tan(eye_fov / 2.0f)), 0, 0, 0,
-                0, 1.0f / std::tan(eye_fov / 2.0f), 0, 0,
-                0, 0, (zNear + zFar) / (zFar - zNear), -2 * zNear * zFar / (zFar - zNear),
+    float eye_fov_rad = eye_fov * MY_PI / 180.0f;
+    projection << 1.0f / (aspect_ratio * std::tan(eye_fov_rad / 2.0f)), 0, 0, 0,
+                0, 1.0f / std::tan(eye_fov_rad / 2.0f), 0, 0,
+                0, 0, -(zNear + zFar) / (zFar - zNear), -2 * zNear * zFar / (zFar - zNear),
                 0, 0, -1, 0;
 
     return projection;
+}
+
+// 罗德里格斯公式
+Eigen::Matrix4f get_rotation(Eigen::Vector3f axis, float angle)
+{
+    if (axis.norm() == 0.0f) {
+        return Eigen::Matrix4f::Identity();
+    }
+
+    Eigen::Vector3f n = axis.normalized();
+    float rad = angle * MY_PI / 180.0f;
+    float c = std::cos(rad);
+    float s = std::sin(rad);
+
+    Eigen::Matrix3f I = Eigen::Matrix3f::Identity();
+    Eigen::Matrix3f N;
+    N << 0, -n.z(), n.y(),
+         n.z(), 0, -n.x(),
+         -n.y(), n.x(), 0;
+
+    Eigen::Matrix3f R = c * I + (1.0f - c) * (n * n.transpose()) + s * N;
+
+    Eigen::Matrix4f rotation = Eigen::Matrix4f::Identity();
+    rotation.block<3, 3>(0, 0) = R;
+
+    return rotation;
 }
 
 int main(int argc, const char** argv)
