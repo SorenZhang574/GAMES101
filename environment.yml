@@ -1,0 +1,38 @@
+name: games101
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  # Build toolchain (GCC 12 + CMake 3.x for HW0/HW8 compatibility)
+  - gcc_linux-64=12
+  - gxx_linux-64=12
+  - cmake>=3.20,<4
+  - make
+  - pkg-config
+  - gdb
+
+  # HW0 - HW4 dependencies (Eigen3 & OpenCV 4.x)
+  - eigen>=3.4,<4
+  - opencv>=4.5,<5
+
+  # HW8 dependencies (OpenGL, GLU, FreeType, X11 for CGL/GLFW/GLEW)
+  - freetype
+  - libgl-devel
+  - libglx-devel
+  - libglu
+  - xorg-xorgproto
+  - xorg-libx11
+  - xorg-libxrandr
+  - xorg-libxinerama
+  - xorg-libxi
+  - xorg-libxxf86vm
+  - xorg-libxcursor
+  - xorg-libxfixes
+  - xorg-libxext
+  - xorg-libxrender
+  - xorg-libxau
+  - libxcb
+
+  # Python helpers (e.g. viewing/converting HW5-HW7 .ppm renders)
+  - python=3.11
+  - pillow
