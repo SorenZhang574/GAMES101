@@ -25,8 +25,8 @@ GAMES101/
 
 | 状态 | 作业 | 主题与核心内容 | 说明文档 | 主要依赖 | 默认构建目标 |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| [ x ] | [Assignment0](./Assignment0) | 环境配置与 Eigen 向量/矩阵操作 | [Assignment0.pdf](./docs/Assignment0.pdf) | Eigen3 | `Transformation` |
-| [ x ] | [Assignment1](./Assignment1) | 旋转矩阵与透视投影矩阵（MVP） | [Assignment1.pdf](./docs/Assignment1.pdf) | Eigen3, OpenCV | `Rasterizer` |
+|- [x] | [Assignment0](./Assignment0) | 环境配置与 Eigen 向量/矩阵操作 | [Assignment0.pdf](./docs/Assignment0.pdf) | Eigen3 | `Transformation` |
+|- [x] | [Assignment1](./Assignment1) | 旋转矩阵与透视投影矩阵（MVP） | [Assignment1.pdf](./docs/Assignment1.pdf) | Eigen3, OpenCV | `Rasterizer` |
 | [ ] | [Assignment2](./Assignment2) | 三角形光栅化、Z-Buffering 与反走样 | [Assignment2.pdf](./docs/Assignment2.pdf) | Eigen3, OpenCV | `Rasterizer` |
 | [ ] | [Assignment3](./Assignment3) | 着色管线、Blinn-Phong、纹理/凹凸/位移贴图 | [Assignment3.pdf](./docs/Assignment3.pdf) | Eigen3, OpenCV | `Rasterizer` |
 | [ ] | [Assignment4](./Assignment4) | Bézier 曲线与 de Casteljau 算法 | [Assignment4.pdf](./docs/Assignment4.pdf) | OpenCV | `BezierCurve` |
